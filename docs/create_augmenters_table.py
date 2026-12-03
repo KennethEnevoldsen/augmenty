@@ -11,7 +11,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))  # noqa
 md = MarkdownRenderer()
 meta = augmenty.meta()
 respects = ["token labels", "dependency parsing", "entity labels", "document labels"]
-use = ["evaluation", "training"]
+use = ["training", "evaluation"]  # must match the column order in the headers
 
 table_list = []
 
