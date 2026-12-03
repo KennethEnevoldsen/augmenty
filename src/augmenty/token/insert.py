@@ -74,7 +74,7 @@ def create_token_insert_augmenter_v1(
     insert: Callable[[Token], dict[str, str]],
     respect_ents: bool = True,
 ) -> Callable[[Language, Example], Iterator[Example]]:
-    """Creates an augmenter that randomly inserts a token generated based on a
+    """Creates an augmenter that randomly inserts a token generated based on an
     insert function.
 
     Args:
@@ -113,7 +113,8 @@ def create_token_insert_random_augmenter_v1(
     insert: list[str | dict[str, str]] | None = None,
     respect_ents: bool = True,
 ) -> Callable[[Language, Example], Iterator[Example]]:
-    """Creates an augmenter that randomly swaps two neighbouring tokens.
+    """Creates an augmenter that randomly inserts tokens, either from a list
+    or sampled from the vocabulary.
 
     Args:
         level: The probability to insert a token.
@@ -163,7 +164,7 @@ def create_duplicate_token_augmenter_v1(
     level: float,
     respect_ents: bool = True,
 ) -> Callable[[Language, Example], Iterator[Example]]:
-    """Creates an augmenter that randomly duplicate a token token.
+    """Creates an augmenter that randomly duplicates tokens.
 
     Args:
         level: The probability to dublicate a token.
@@ -212,8 +213,8 @@ def create_random_synonym_insertion_augmenter_v1(
     context_window: int | None = None,
     verbose: bool = True,
 ) -> Callable[[Language, Example], Iterator[Example]]:
-    """Creates an augmenter that randomly inserts a synonym or from the tokens
-    context. The synonyms are based on wordnet.
+    """Creates an augmenter that randomly inserts a WordNet synonym of a token
+    from its context.
 
     Args:
         level: The probability to dublicate a token.

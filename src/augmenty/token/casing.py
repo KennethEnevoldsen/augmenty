@@ -87,7 +87,7 @@ def create_conditional_token_casing_augmenter_v1(
     upper: bool | None = None,
 ) -> Augmenter:
     """Creates an augmenter that conditionally cases the first letter of a
-    token based on the getter. Either lower og upper needs to specifiedd as
+    token based on the getter. Either lower or upper needs to be specified as
     True.
 
     Args:

@@ -101,7 +101,7 @@ def create_keystroke_error_augmenter_v1(
     distance: float = 1.5,
     keyboard: str = "en_qwerty_v1",
 ) -> Augmenter:
-    """Creates a augmenter which augments a text with plausible typos based on
+    """Creates an augmenter which augments a text with plausible typos based on
     keyboard distance.
 
     Args:

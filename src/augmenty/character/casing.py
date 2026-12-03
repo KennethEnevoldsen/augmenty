@@ -34,7 +34,7 @@ def random_casing_augmenter_v1(
 def create_random_casing_augmenter_v1(
     level: float,
 ) -> Augmenter:
-    """Create an augment that randomly changes the casing of the document.
+    """Create an augmenter that randomly changes the casing of characters.
 
     Args:
         level: The percentage of character that will have its casing changed.
