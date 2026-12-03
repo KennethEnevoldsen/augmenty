@@ -123,3 +123,53 @@ def create_paragraph_subset_augmenter_v1(
         min_paragraph=min_paragraph,
         max_paragraph=max_paragraph,
     )
+
+
+def sentence_chunk_augmenter_v1(
+    nlp: Language,
+    example: Example,
+    *,
+    n_sents: int,
+) -> Iterator[Example]:
+    reference = example.reference
+    if not (reference.has_annotation("SENT_START") or reference.has_annotation("DEP")):
+        yield example
+        return
+    sents = list(reference.sents)
+    for i in range(0, len(sents), n_sents):
+        chunk = sents[i : i + n_sents]
+        chunk_reference = reference[chunk[0].start : chunk[-1].end].as_doc()
+        yield Example(nlp.make_doc(chunk_reference.text), chunk_reference)
+
+
+@spacy.registry.augmenters("sentence_chunk_augmenter_v1")
+def create_sentence_chunk_augmenter_v1(n_sents: int = 1) -> Augmenter:
+    """Create an augmenter that splits a document into chunks of n consecutive
+    sentences.
+
+    Unlike the paragraph subset augmenter, which extracts a single random part of a
+    document, this augmenter returns every chunk of the document, in order, so it
+    can be used to evaluate a pipeline on inputs of a given length. The sentence
+    boundaries are taken from the reference document. Documents without sentence
+    boundaries are returned unchanged, and the last chunk of a document can have
+    fewer than n_sents sentences.
+
+    Args:
+        n_sents: The number of sentences in each chunk. Defaults to 1.
+
+    Returns:
+        The augmenter.
+
+    Example:
+        >>> import augmenty
+        >>> import spacy
+        >>> nlp = spacy.blank("en")
+        >>> nlp.add_pipe("sentencizer")
+        >>> augmenter = augmenty.load("sentence_chunk_augmenter_v1", n_sents=2)
+        >>> text = "Augmenty is a tool. It has many augmenters. It uses spaCy."
+        >>> list(augmenty.texts([text], augmenter, nlp))
+        ["Augmenty is a tool. It has many augmenters. ", "It uses spaCy."]
+    """
+    if n_sents < 1:
+        raise ValueError(f"n_sents must be at least 1, got {n_sents}")
+    return partial(sentence_chunk_augmenter_v1, n_sents=n_sents)

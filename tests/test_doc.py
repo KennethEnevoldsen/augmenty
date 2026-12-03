@@ -1,10 +1,15 @@
 import random
 
+import pytest
+
 from spacy.language import Language
 from spacy.tokens import Doc, Span
 
 import augmenty
-from augmenty.doc import create_paragraph_subset_augmenter_v1
+from augmenty.doc import (
+    create_paragraph_subset_augmenter_v1,
+    create_sentence_chunk_augmenter_v1,
+)
 
 
 def test_create_spongebob_augmenter(nlp_en: Language):
@@ -107,3 +112,30 @@ def test_paragraph_subset_augmenter_issue_when_ent_at_sentence_bound(nlp_en: Lan
     aug_docs = list(augmenty.docs([doc], p_subset_aug, nlp_en))
     doc = aug_docs[0]
     assert doc.text == "I am John Doe " or doc.text == "Heinz is happy . "
+
+
+def test_sentence_chunk_augmenter(nlp_en: Language):
+    words = ["I", "walk", ".", "You", "run", ".", "We", "see", "Alice", "."]
+    spaces = [True, False, True, True, False, True, True, True, False, False]
+    sent_starts = [True, False, False, True, False, False, True, False, False, False]
+    ents = ["O"] * 8 + ["B-PERSON", "O"]
+    doc = Doc(nlp_en.vocab, words=words, spaces=spaces, sent_starts=sent_starts, ents=ents)
+
+    augmenter = augmenty.load("sentence_chunk_augmenter_v1", n_sents=2)
+    aug_docs = list(augmenty.docs([doc], augmenter, nlp_en))
+    assert [d.text.strip() for d in aug_docs] == ["I walk. You run.", "We see Alice."]
+    assert [(e.text, e.label_) for e in aug_docs[1].ents] == [("Alice", "PERSON")]
+
+    # one chunk per sentence
+    augmenter = create_sentence_chunk_augmenter_v1(n_sents=1)
+    assert len(list(augmenty.docs([doc], augmenter, nlp_en))) == 3
+
+    # documents without sentence boundaries are returned unchanged
+    no_sents = nlp_en.make_doc("I walk. You run.")
+    aug_docs = list(augmenty.docs([no_sents], augmenter, nlp_en))
+    assert [d.text for d in aug_docs] == [no_sents.text]
+
+
+def test_sentence_chunk_augmenter_invalid_n_sents():
+    with pytest.raises(ValueError, match="at least 1"):
+        create_sentence_chunk_augmenter_v1(n_sents=0)

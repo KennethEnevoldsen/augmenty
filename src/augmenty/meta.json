@@ -375,5 +375,16 @@
             "training",
             "evaluation"
         ]
+    },
+    "sentence_chunk_augmenter_v1": {
+        "respects": [
+            "token labels",
+            "entity labels",
+            "dependency parsing",
+            "document labels"
+        ],
+        "use": [
+            "evaluation"
+        ]
     }
 }
