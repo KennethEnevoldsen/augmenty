@@ -1,4 +1,5 @@
 import random
+import warnings
 from collections.abc import Callable, Iterator
 from functools import partial
 
@@ -6,7 +7,6 @@ import spacy
 from spacy.language import Language
 from spacy.tokens import Token
 from spacy.training import Example
-from wasabi import msg
 
 from ..augment_utilities import make_text_from_orth
 from .wordnet_util import init_wordnet
@@ -255,9 +255,10 @@ def create_random_synonym_insertion_augmenter_v1(
         doc = t.doc
         if respect_pos is True and doc.has_annotation("POS") is False:
             if verbose:
-                msg.warn(
+                warnings.warn(
                     "respect_pos is True, but the doc is not annotated for part "
                     + "of speech. Setting respect_pos to False.",
+                    stacklevel=2,
                 )
             respect_pos = False
 
