@@ -247,3 +247,11 @@ def test_create_random_synonym_insertion_augmenter(nlp_en: Language):
     assert len(docs[0]) == 2
     assert docs[0][1].text == "cat"
     assert docs[0][1].pos_ == "NOUN"
+
+
+def test_random_synonym_insertion_augmenter_explicit_lang(nlp_en: Language):
+    doc = Doc(nlp_en.vocab, words=["cat"], spaces=[False], pos=["NOUN"])
+    aug = augmenty.load("random_synonym_insertion_v1", level=1, lang="en")
+    docs = list(augmenty.docs([doc], augmenter=aug, nlp=nlp_en))
+    assert len(docs[0]) == 2
+    assert docs[0][1].text == "cat"

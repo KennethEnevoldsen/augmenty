@@ -246,6 +246,9 @@ def create_random_synonym_insertion_augmenter_v1(
 
     from .wordnet_util import lang_wn_dict, upos_wn_dict
 
+    if lang:
+        lang = lang_wn_dict[lang]
+
     def __insert(
         t: Token,
         lang: str,
