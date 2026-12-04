@@ -46,7 +46,7 @@ The tables below list all augmenters available in augmenty, grouped by what they
 
 | Augmenter | Description | Use | Breaks |
 | --- | --- | --- | --- |
-| {py:func}`paragraph_subset_augmenter_v1 <augmenty.doc.subset.create_paragraph_subset_augmenter_v1>` | Extracts a subset of a document. | Both |  |
+| {py:func}`paragraph_subset_augmenter_v1 <augmenty.doc.subset.create_paragraph_subset_augmenter_v1>` | Extracts a random contiguous part of a document. | Both |  |
 | {py:func}`sentence_chunk_augmenter_v1 <augmenty.doc.subset.create_sentence_chunk_augmenter_v1>` | Splits a document into chunks of n consecutive sentences. | Evaluation |  |
 | {py:func}`spongebob_v1 <augmenty.doc.casing.create_spongebob_augmenter_v1>` | Converts documents to SpOnGeBoB casing. | Evaluation |  |
 | {py:func}`upper_case_v1 <augmenty.doc.casing.create_upper_casing_augmenter_v1>` | Converts documents to uppercase. | Evaluation |  |
