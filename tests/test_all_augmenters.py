@@ -23,6 +23,7 @@ ignore = {
     "token_replace_v1",
     "token_insert_v1",
     "paragraph_subset_augmenter_v1",
+    "sentence_chunk_augmenter_v1",
     "word_embedding_v1",
     "spacy.combined_augmenter.v1",
 }

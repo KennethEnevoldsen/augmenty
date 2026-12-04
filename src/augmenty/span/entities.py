@@ -306,7 +306,7 @@ def create_per_replace_augmenter_v1(
     replace_consistency: bool = True,
     person_tag: str = "PERSON",
 ) -> Augmenter:
-    """Create an augmenter which replaces a name (PER) with a news sampled from
+    """Create an augmenter which replaces a name (PER) with a new one sampled from
     the names dictionary.
 
     Args:
@@ -406,7 +406,7 @@ def create_ent_format_augmenter_v1(
     level: float,
     ent_types: list[str] | None = None,
 ) -> Augmenter:
-    """Creates an augmenter which reorders and formats a entity according to
+    """Creates an augmenter which reorders and formats an entity according to
     reordering and formatting functions.
 
     Args:

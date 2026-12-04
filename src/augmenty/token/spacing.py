@@ -76,7 +76,7 @@ def create_spacing_insertion_augmenter_v1(
     level: float,
     max_insertions: int = 1,
 ) -> Callable[[Language, Example], Iterator[Example]]:
-    """Creates and augmneter that randomly adds a space after a chara cter.
+    """Creates an augmenter that randomly adds a space after a character.
     Tokens are kept the same.
 
     Args:

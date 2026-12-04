@@ -52,7 +52,7 @@ def create_token__dict_replace_augmenter_v1(
     getter: Callable[[Token], str] = lambda token: token.pos_,
     keep_titlecase: bool = True,
 ) -> Callable[[Language, Example], Iterator[Example]]:
-    """Creates an augmenter swaps a token with its synonym based on a
+    """Creates an augmenter that swaps a token with its synonym based on a
     dictionary.
 
     Args:
@@ -93,8 +93,7 @@ def create_wordnet_synonym_augmenter_v1(
     getter: Callable = lambda token: token.pos_,
     keep_titlecase: bool = True,
 ) -> Callable[[Language, Example], Iterator[Example]]:
-    """Creates an augmenter swaps a token with its synonym based on a
-    dictionary.
+    """Creates an augmenter that swaps a token with a WordNet synonym.
 
     Args:
         lang: Language supplied a ISO 639-1 language code. If None, the lang is based on the language of the
@@ -239,7 +238,8 @@ def create_word_embedding_augmenter_v1(
     keep_titlecase: bool = True,
     ignore_casing: bool = True,
 ) -> Callable[[Language, Example], Iterator[Example]]:
-    """Creates an augmenter which replaces a token based on a replace function.
+    """Creates an augmenter which replaces a token with one of its nearest
+    neighbours in a word embedding.
 
     Args:
         level: Probability to replace token given that it is in synonym dictionary.

@@ -12,6 +12,7 @@ from .character import (  # noqa
     create_remove_spacing_augmenter_v1,
 )
 from .doc import create_paragraph_subset_augmenter_v1  # noqa
+from .doc import create_sentence_chunk_augmenter_v1  # noqa
 from .doc import create_spongebob_augmenter_v1  # noqa
 from .doc import create_upper_casing_augmenter_v1  # noqa
 from .lang import create_da_historical_noun_casing_augmenter_v1  # noqa

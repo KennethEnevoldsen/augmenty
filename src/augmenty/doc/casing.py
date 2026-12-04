@@ -70,7 +70,7 @@ def spongebob_augmenter_v1(
 def create_spongebob_augmenter_v1(
     level: float,
 ) -> Callable[[Language, Example], Iterator[Example]]:
-    """Create an augmneter that converts documents to SpOnGeBoB casing.
+    """Create an augmenter that converts documents to SpOnGeBoB casing.
 
     Args:
         level: The percentage of examples that will be augmented.
