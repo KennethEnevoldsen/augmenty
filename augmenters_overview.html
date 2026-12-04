@@ -7,14 +7,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="augmenters_overview.html" />
 <meta property="og:site_name" content="augmenty" />
-<meta property="og:description" content="The following tables list all the available augmenters in augmenty, along with a short description. It also contains list all of the labels which the augmentersrespects. For instance, if you wish t..." />
-<meta name="description" content="The following tables list all the available augmenters in augmenty, along with a short description. It also contains list all of the labels which the augmentersrespects. For instance, if you wish t..." />
+<meta property="og:description" content="The tables below list all augmenters available in augmenty, grouped by what they augment. Click an augmenter’s name to see its parameters. Use is a recommendation for whether the augmenter is suite..." />
+<meta name="description" content="The tables below list all augmenters available in augmenty, grouped by what they augment. Click an augmenter’s name to see its parameters. Use is a recommendation for whether the augmenter is suite..." />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Character-based" href="augmenty.character.html"><link rel="prev" title="FAQ" href="faq.html">
         <link rel="prefetch" href="_static/icon.png" as="image">
         <link rel="prefetch" href="_static/icon_dark.png" as="image">
 
     <link rel="shortcut icon" href="_static/favicon.ico"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Overview of Augmenters - augmenty 1.4.5.dev22 documentation</title>
+        <title>Overview of Augmenters - augmenty 2.0.1.dev7 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -178,7 +178,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">augmenty 1.4.5.dev22 documentation</div></a>
+      <a href="index.html"><div class="brand">augmenty 2.0.1.dev7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
           <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
         </button>
       </div>
-      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
         <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
       </label>
     </div>
@@ -273,333 +273,286 @@
               <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
             </button>
           </div>
-          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
             <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
           </label>
         </div>
         <article role="main" id="furo-main-content">
           <section id="overview-of-augmenters">
 <h1>Overview of Augmenters<a class="headerlink" href="#overview-of-augmenters" title="Link to this heading">¶</a></h1>
-<p>The following tables list all the available augmenters in augmenty, along with a short description. It also contains list all of the labels which the augmentersrespects. For instance, if you wish to train a named entity recognition pipeline you should not use augmenters which do not respect entity labels. Similarly, a hint is also given to whether the augmenter is recommended for training or evaluation. Lastly, the package includes a list of references to any data or packages used as well as references to example application of the augmenter in practice.</p>
+<p>The tables below list all augmenters available in augmenty, grouped by what they augment. Click an augmenter’s name to see its parameters.</p>
+<ul class="simple">
+<li><p><strong>Use</strong> is a recommendation for whether the augmenter is suited for training, evaluation or both. Augmenters marked <em>Evaluation</em> produce text that is useful for testing robustness but rarely helps as training data.</p></li>
+<li><p><strong>Breaks</strong> lists the annotations an augmenter does not preserve; all other annotations (token labels, dependency parsing, entity labels and document labels) are kept. For instance, an augmenter that breaks dependency parsing should not be used to train a dependency parser.</p></li>
+</ul>
+<section id="character">
+<h2>Character<a class="headerlink" href="#character" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head text-center"><p>Augmenter name</p></th>
+<tr class="row-odd"><th class="head"><p>Augmenter</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Token</p></th>
-<th class="head"><p>Dependency parsing</p></th>
-<th class="head"><p>Entity</p></th>
-<th class="head"><p>Document</p></th>
-<th class="head"><p>Training</p></th>
-<th class="head"><p>Evaluation</p></th>
-<th class="head"><p>References</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Breaks</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td class="text-center"><p><strong>char_replace_random_v1</strong></p></td>
-<td><p>Creates an augmenter that replaces a character with a random character     from the keyboard.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.character.html#augmenty.character.replace.create_char_random_augmenter_v1" title="augmenty.character.replace.create_char_random_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">char_replace_random_v1</span></code></a></p></td>
+<td><p>Replaces a character with a random character from the keyboard.</p></td>
+<td><p>Both</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td class="text-center"><p><strong>char_replace_v1</strong></p></td>
-<td><p>Creates an augmenter that replaces a character with a random character     from replace dict.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.character.html#augmenty.character.replace.create_char_replace_augmenter_v1" title="augmenty.character.replace.create_char_replace_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">char_replace_v1</span></code></a></p></td>
+<td><p>Replaces a character with a random character from replace dict.</p></td>
+<td><p>Both</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td class="text-center"><p><strong>char_swap_v1</strong></p></td>
-<td><p>Creates an augmenter that swaps two neighbouring characters in a token     with a given probability.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.character.html#augmenty.character.swap.create_char_swap_augmenter_v1" title="augmenty.character.swap.create_char_swap_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">char_swap_v1</span></code></a></p></td>
+<td><p>Swaps two neighbouring characters in a token with a given probability.</p></td>
+<td><p>Both</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td class="text-center"><p><strong>conditional_token_casing_v1</strong></p></td>
-<td><p>Creates an augmenter that conditionally cases the first letter of a     token based on the getter. Either lower og upper needs to specifiedd as     True.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.character.html#augmenty.character.replace.create_keystroke_error_augmenter_v1" title="augmenty.character.replace.create_keystroke_error_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">keystroke_error_v1</span></code></a></p></td>
+<td><p>Augments a text with plausible typos based on keyboard distance.</p></td>
+<td><p>Both</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td class="text-center"><p><strong>da_historical_noun_casing_v1</strong></p></td>
-<td><p>Creates an augmenter that capitalizes nouns.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.character.html#augmenty.character.casing.create_random_casing_augmenter_v1" title="augmenty.character.casing.create_random_casing_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">random_casing_v1</span></code></a></p></td>
+<td><p>Randomly changes the casing of characters.</p></td>
+<td><p>Both</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td class="text-center"><p><strong>da_æøå_replace_v1</strong></p></td>
-<td><p>Creates an augmenter that augments æ, ø, and å into their spelling     variants ae, oe, aa.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.character.html#augmenty.character.spacing.create_remove_spacing_augmenter_v1" title="augmenty.character.spacing.create_remove_spacing_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">remove_spacing_v1</span></code></a></p></td>
+<td><p>Removes spacing with a given probability.</p></td>
+<td><p>Evaluation</p></td>
 <td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>duplicate_token_v1</strong></p></td>
-<td><p>Creates an augmenter that randomly duplicate a token token.</p></td>
-<td><p>✅</p></td>
-<td><p>❌</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>ents_format_v1</strong></p></td>
-<td><p>Creates an augmenter which reorders and formats a entity according to     reordering and formatting functions.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>ents_replace_v1</strong></p></td>
-<td><p>Create an augmenter which replaces an entity based on a dictionary     lookup.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>keystroke_error_v1</strong></p></td>
-<td><p>Creates a augmenter which augments a text with plausible typos based on     keyboard distance.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>letter_spacing_augmenter_v1</strong></p></td>
-<td><p>Typically casing is used to add emphasis to words, but letter spacing     has also been used to add e m p h a s i s  to words (e.g. by Grundtvig;     Baunvig, Jarvis and Nielbo, 2020). This augmenter randomly adds letter     spacing emphasis to words. This augmentation which are human readable, but     which are clearly challenging for systems using a white-space centric     tokenization.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>paragraph_subset_augmenter_v1</strong></p></td>
-<td><p>Create an augmenter that extracts a subset of a document.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>per_replace_v1</strong></p></td>
-<td><p>Create an augmenter which replaces a name (PER) with a news sampled from     the names dictionary.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>random_casing_v1</strong></p></td>
-<td><p>Create an augment that randomly changes the casing of the document.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>random_starting_case_v1</strong></p></td>
-<td><p>Creates an augmenter which randomly cases the first letter in each     token.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>random_synonym_insertion_v1</strong></p></td>
-<td><p>Creates an augmenter that randomly inserts a synonym or from the tokens     context. The synonyms are based on wordnet.</p></td>
-<td><p>✅</p></td>
-<td><p>❌</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>remove_spacing_v1</strong></p></td>
-<td><p>Creates an augmenter that removes spacing with a given probability.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>spacing_insertion_v1</strong></p></td>
-<td><p>Creates and augmneter that randomly adds a space after a chara cter.     Tokens are kept the same.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>spacy.combined_augmenter.v1</strong></p></td>
-<td><p>Create a data augmentation callback that uses orth-variant replacement.     The callback can be added to a corpus or other data iterator during training.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>spacy.lower_case.v1</strong></p></td>
-<td><p>Create a data augmentation callback that converts documents to lowercase.     The callback can be added to a corpus or other data iterator during training.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>spacy.orth_variants.v1</strong></p></td>
-<td><p>Create a data augmentation callback that uses orth-variant replacement.     The callback can be added to a corpus or other data iterator during training.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>spongebob_v1</strong></p></td>
-<td><p>Create an augmneter that converts documents to SpOnGeBoB casing.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>token_dict_replace_v1</strong></p></td>
-<td><p>Creates an augmenter swaps a token with its synonym based on a     dictionary.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>token_insert_random_v1</strong></p></td>
-<td><p>Creates an augmenter that randomly swaps two neighbouring tokens.</p></td>
-<td><p>✅</p></td>
-<td><p>❌</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>token_insert_v1</strong></p></td>
-<td><p>Creates an augmenter that randomly inserts a token generated based on a     insert function.</p></td>
-<td><p>✅</p></td>
-<td><p>❌</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>token_replace_v1</strong></p></td>
-<td><p>Creates an augmenter which replaces a token based on a replace function.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>token_swap_v1</strong></p></td>
-<td><p>Creates an augmenter that randomly swaps two neighbouring tokens.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>Usage: <a class="reference external" href="https://arxiv.org/abs/1901.11196?utm_campaign=Weekly%20Kaggle%20News&amp;utm_medium=email&amp;utm_source=Revue%20newsletter">Wei and Zau (2019)</a></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>upper_case_v1</strong></p></td>
-<td><p>Create an augmenter that converts documents to uppercase.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td class="text-center"><p><strong>word_embedding_v1</strong></p></td>
-<td><p>Creates an augmenter which replaces a token based on a replace function.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-<td><p>✅</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-center"><p><strong>wordnet_synonym_v1</strong></p></td>
-<td><p>Creates an augmenter swaps a token with its synonym based on a     dictionary.</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>✅</p></td>
-<td><p>Data: <a class="reference external" href="https://www.google.com/books?hl=da&amp;lr=&amp;id=Rehu8OOzMIMC&amp;oi=fnd&amp;pg=PR11&amp;dq=WordNet:+An+electronic+lexical+database&amp;ots=IsieQmWUg8&amp;sig=06asxxcQ1I3i9C1TcEcz7bv62Kw">Miller (1998)</a>, Package: <a class="reference external" href="https://www.nltk.org">Steven (2006)</a>, Usage: <a class="reference external" href="https://arxiv.org/abs/1901.11196?utm_campaign=Weekly%20Kaggle%20News&amp;utm_medium=email&amp;utm_source=Revue%20newsletter">Wei and Zau (2019)</a></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
+<section id="token">
+<h2>Token<a class="headerlink" href="#token" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Augmenter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Breaks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.casing.create_conditional_token_casing_augmenter_v1" title="augmenty.token.casing.create_conditional_token_casing_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">conditional_token_casing_v1</span></code></a></p></td>
+<td><p>Conditionally cases the first letter of a token based on the getter.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.insert.create_duplicate_token_augmenter_v1" title="augmenty.token.insert.create_duplicate_token_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">duplicate_token_v1</span></code></a></p></td>
+<td><p>Randomly duplicates tokens.</p></td>
+<td><p>Both</p></td>
+<td><p>Dependency parsing</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.spacing.create_letter_spacing_augmenter_v1" title="augmenty.token.spacing.create_letter_spacing_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">letter_spacing_augmenter_v1</span></code></a></p></td>
+<td><p>Randomly adds letter spacing emphasis to words (e.g. “e m p h a s i s”).</p></td>
+<td><p>Evaluation</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.casing.create_starting_case_augmenter_v1" title="augmenty.token.casing.create_starting_case_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">random_starting_case_v1</span></code></a></p></td>
+<td><p>Randomly cases the first letter in each token.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.insert.create_random_synonym_insertion_augmenter_v1" title="augmenty.token.insert.create_random_synonym_insertion_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">random_synonym_insertion_v1</span></code></a></p></td>
+<td><p>Randomly inserts a WordNet synonym of a token from its context.</p></td>
+<td><p>Both</p></td>
+<td><p>Dependency parsing</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.spacing.create_spacing_insertion_augmenter_v1" title="augmenty.token.spacing.create_spacing_insertion_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">spacing_insertion_v1</span></code></a></p></td>
+<td><p>Randomly adds a space after a character.</p></td>
+<td><p>Evaluation</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.replace.create_token__dict_replace_augmenter_v1" title="augmenty.token.replace.create_token__dict_replace_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">token_dict_replace_v1</span></code></a></p></td>
+<td><p>Swaps a token with its synonym based on a dictionary.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.insert.create_token_insert_random_augmenter_v1" title="augmenty.token.insert.create_token_insert_random_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">token_insert_random_v1</span></code></a></p></td>
+<td><p>Randomly inserts tokens, either from a list or sampled from the vocabulary.</p></td>
+<td><p>Both</p></td>
+<td><p>Dependency parsing</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.insert.create_token_insert_augmenter_v1" title="augmenty.token.insert.create_token_insert_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">token_insert_v1</span></code></a></p></td>
+<td><p>Randomly inserts a token generated based on an insert function.</p></td>
+<td><p>Both</p></td>
+<td><p>Dependency parsing</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.replace.create_token_replace_augmenter_v1" title="augmenty.token.replace.create_token_replace_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">token_replace_v1</span></code></a></p></td>
+<td><p>Replaces a token based on a replace function.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.swap.create_token_swap_augmenter_v1" title="augmenty.token.swap.create_token_swap_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">token_swap_v1</span></code></a></p></td>
+<td><p>Randomly swaps two neighbouring tokens.<a class="footnote-reference brackets" href="#usage-wei-and-zou-2019" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.replace.create_word_embedding_augmenter_v1" title="augmenty.token.replace.create_word_embedding_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">word_embedding_v1</span></code></a></p></td>
+<td><p>Replaces a token with one of its nearest neighbours in a word embedding.</p></td>
+<td><p>Training</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.token.html#augmenty.token.replace.create_wordnet_synonym_augmenter_v1" title="augmenty.token.replace.create_wordnet_synonym_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">wordnet_synonym_v1</span></code></a></p></td>
+<td><p>Swaps a token with a WordNet synonym.<a class="footnote-reference brackets" href="#data-miller-1998" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#package-bird-2006" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a><a class="footnote-reference brackets" href="#usage-wei-and-zou-2019" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="span">
+<h2>Span<a class="headerlink" href="#span" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Augmenter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Breaks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.span.html#augmenty.span.entities.create_ent_format_augmenter_v1" title="augmenty.span.entities.create_ent_format_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">ents_format_v1</span></code></a></p></td>
+<td><p>Reorders and formats an entity according to reordering and formatting functions.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.span.html#augmenty.span.entities.create_ent_augmenter_v1" title="augmenty.span.entities.create_ent_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">ents_replace_v1</span></code></a></p></td>
+<td><p>Replaces an entity based on a dictionary lookup.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.span.html#augmenty.span.entities.create_per_replace_augmenter_v1" title="augmenty.span.entities.create_per_replace_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">per_replace_v1</span></code></a></p></td>
+<td><p>Replaces a name (PER) with a new one sampled from the names dictionary.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="document">
+<h2>Document<a class="headerlink" href="#document" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Augmenter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Breaks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.doc.html#augmenty.doc.subset.create_paragraph_subset_augmenter_v1" title="augmenty.doc.subset.create_paragraph_subset_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">paragraph_subset_augmenter_v1</span></code></a></p></td>
+<td><p>Extracts a random contiguous part of a document.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.doc.html#augmenty.doc.subset.create_sentence_chunk_augmenter_v1" title="augmenty.doc.subset.create_sentence_chunk_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">sentence_chunk_augmenter_v1</span></code></a></p></td>
+<td><p>Splits a document into chunks of n consecutive sentences.</p></td>
+<td><p>Evaluation</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.doc.html#augmenty.doc.casing.create_spongebob_augmenter_v1" title="augmenty.doc.casing.create_spongebob_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">spongebob_v1</span></code></a></p></td>
+<td><p>Converts documents to SpOnGeBoB casing.</p></td>
+<td><p>Evaluation</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.doc.html#augmenty.doc.casing.create_upper_casing_augmenter_v1" title="augmenty.doc.casing.create_upper_casing_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">upper_case_v1</span></code></a></p></td>
+<td><p>Converts documents to uppercase.</p></td>
+<td><p>Evaluation</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="language-specific">
+<h2>Language-specific<a class="headerlink" href="#language-specific" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Augmenter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Breaks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="augmenty.lang.html#augmenty.lang.da.augmenters.create_da_historical_noun_casing_augmenter_v1" title="augmenty.lang.da.augmenters.create_da_historical_noun_casing_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">da_historical_noun_casing_v1</span></code></a></p></td>
+<td><p>Capitalizes nouns.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="augmenty.lang.html#augmenty.lang.da.augmenters.create_da_aeoa_replace_augmenter_v1" title="augmenty.lang.da.augmenters.create_da_æøå_replace_augmenter_v1"><code class="xref py py-func docutils literal notranslate"><span class="pre">da_æøå_replace_v1</span></code></a></p></td>
+<td><p>Augments æ, ø, and å into their spelling variants ae, oe, aa.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="spacy-built-ins">
+<h2>spaCy built-ins<a class="headerlink" href="#spacy-built-ins" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Augmenter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Use</p></th>
+<th class="head"><p>Breaks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://spacy.io/usage/training#data-augmentation"><code class="docutils literal notranslate"><span class="pre">spacy.combined_augmenter.v1</span></code></a></p></td>
+<td><p>Combines lowercasing, orth-variant replacement and whitespace variation.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://spacy.io/usage/training#data-augmentation"><code class="docutils literal notranslate"><span class="pre">spacy.lower_case.v1</span></code></a></p></td>
+<td><p>Converts documents to lowercase.</p></td>
+<td><p>Both</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://spacy.io/usage/training#data-augmentation"><code class="docutils literal notranslate"><span class="pre">spacy.orth_variants.v1</span></code></a></p></td>
+<td><p>Uses orth-variant replacement.</p></td>
+<td><p>Training</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="usage-wei-and-zou-2019" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>Usage: <a class="reference external" href="https://arxiv.org/abs/1901.11196">Wei and Zou (2019)</a></p>
+</aside>
+<aside class="footnote brackets" id="data-miller-1998" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>Data: <a class="reference external" href="https://books.google.com/books?id=Rehu8OOzMIMC">Miller (1998)</a></p>
+</aside>
+<aside class="footnote brackets" id="package-bird-2006" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
+<p>Package: <a class="reference external" href="https://www.nltk.org">Bird (2006)</a></p>
+</aside>
+</aside>
 
         </article>
       </div>
@@ -651,13 +604,37 @@
         
       </footer>
     </div>
-    <aside class="toc-drawer no-toc">
+    <aside class="toc-drawer">
       
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Overview of Augmenters</a><ul>
+<li><a class="reference internal" href="#character">Character</a></li>
+<li><a class="reference internal" href="#token">Token</a></li>
+<li><a class="reference internal" href="#span">Span</a></li>
+<li><a class="reference internal" href="#document">Document</a></li>
+<li><a class="reference internal" href="#language-specific">Language-specific</a></li>
+<li><a class="reference internal" href="#spacy-built-ins">spaCy built-ins</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
       
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=42848b40"></script>
+</div><script src="_static/documentation_options.js?v=b961107d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

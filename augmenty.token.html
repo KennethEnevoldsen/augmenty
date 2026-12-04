@@ -7,14 +7,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="augmenty.token.html" />
 <meta property="og:site_name" content="augmenty" />
-<meta property="og:description" content="augmenty.token.casing: augmenty.token.replace: augmenty.token.spacing: augmenty.token.swap:" />
-<meta name="description" content="augmenty.token.casing: augmenty.token.replace: augmenty.token.spacing: augmenty.token.swap:" />
+<meta property="og:description" content="augmenty.token.casing: augmenty.token.insert: augmenty.token.replace: augmenty.token.spacing: augmenty.token.swap:" />
+<meta name="description" content="augmenty.token.casing: augmenty.token.insert: augmenty.token.replace: augmenty.token.spacing: augmenty.token.swap:" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Span-based" href="augmenty.span.html"><link rel="prev" title="Character-based" href="augmenty.character.html">
         <link rel="prefetch" href="_static/icon.png" as="image">
         <link rel="prefetch" href="_static/icon_dark.png" as="image">
 
     <link rel="shortcut icon" href="_static/favicon.ico"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Token-based - augmenty 1.4.5.dev22 documentation</title>
+        <title>Token-based - augmenty 2.0.1.dev7 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -178,7 +178,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">augmenty 1.4.5.dev22 documentation</div></a>
+      <a href="index.html"><div class="brand">augmenty 2.0.1.dev7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -286,7 +286,7 @@
 <dt class="sig sig-object py" id="augmenty.token.casing.create_conditional_token_casing_augmenter_v1">
 <span class="sig-prename descclassname"><span class="pre">augmenty.token.casing.</span></span><span class="sig-name descname"><span class="pre">create_conditional_token_casing_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conditional</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Token</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/token/casing.html#create_conditional_token_casing_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.token.casing.create_conditional_token_casing_augmenter_v1" title="Link to this definition">¶</a></dt>
 <dd><p>Creates an augmenter that conditionally cases the first letter of a
-token based on the getter. Either lower og upper needs to specifiedd as
+token based on the getter. Either lower or upper needs to be specified as
 True.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -338,12 +338,149 @@ token.</p>
 </dd></dl>
 
 </section>
+<section id="module-augmenty.token.insert">
+<span id="augmenty-token-insert"></span><h2>augmenty.token.insert<a class="headerlink" href="#module-augmenty.token.insert" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="augmenty.token.insert.create_duplicate_token_augmenter_v1">
+<span class="sig-prename descclassname"><span class="pre">augmenty.token.insert.</span></span><span class="sig-name descname"><span class="pre">create_duplicate_token_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">respect_ents</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/token/insert.html#create_duplicate_token_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.token.insert.create_duplicate_token_augmenter_v1" title="Link to this definition">¶</a></dt>
+<dd><p>Creates an augmenter that randomly duplicates tokens.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>level</strong> – The probability to dublicate a token.</p></li>
+<li><p><strong>respect_ents</strong> – Should the augmentation respect entities? Defualt to True, in which case it will not insert a token inside an entity.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The augmenter.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">augmenty</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">spacy.lang.en</span><span class="w"> </span><span class="kn">import</span> <span class="n">English</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nlp</span> <span class="o">=</span> <span class="n">English</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">aug</span> <span class="o">=</span> <span class="n">create_duplicate_token_augmenter</span><span class="p">(</span><span class="n">level</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"one two three"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">augmenty</span><span class="o">.</span><span class="n">texts</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">augmenter</span><span class="p">,</span> <span class="n">nlp</span><span class="p">))</span>
+<span class="go">["one one two two three three"]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="augmenty.token.insert.create_random_synonym_insertion_augmenter_v1">
+<span class="sig-prename descclassname"><span class="pre">augmenty.token.insert.</span></span><span class="sig-name descname"><span class="pre">create_random_synonym_insertion_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">level:</span> <span class="pre">float,</span> <span class="pre">respect_pos:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">True,</span> <span class="pre">respect_ents:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">True,</span> <span class="pre">pos_getter:</span> <span class="pre">~collections.abc.Callable[[~spacy.tokens.token.Token],</span> <span class="pre">str]</span> <span class="pre">=</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">lang:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">context_window:</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">verbose:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">True</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/token/insert.html#create_random_synonym_insertion_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.token.insert.create_random_synonym_insertion_augmenter_v1" title="Link to this definition">¶</a></dt>
+<dd><p>Creates an augmenter that randomly inserts a WordNet synonym of a token
+from its context.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>level</strong> – The probability to dublicate a token.</p></li>
+<li><p><strong>respect_ents</strong> – Should the augmentation respect entities?
+Defaults to True, in which case it will not insert a token inside an entity.</p></li>
+<li><p><strong>respect_pos</strong> – Should POS-tag of the synonyms be respected (True)?</p></li>
+<li><p><strong>pos_getter</strong> – A getter function to extract the POS-tag.</p></li>
+<li><p><strong>lang</strong> – Language supplied a ISO 639-1 language code. If None, the lang is based on the language of the
+spacy nlp pipeline used. Possible language codes include:
+“da”, “ca”, “en”, “eu”, “fa”, “fi”, “fr”, “gl”, “he”, “id”, “it”, “ja”,
+“nn”, “no”, “pl”, “pt”, “es”, “th”.</p></li>
+<li><p><strong>context_window</strong> – Sets window in which synonyms can be generated from. If None the context is set to the sentence.</p></li>
+<li><p><strong>verbose</strong> – Toggle the verbosity of the function. Default to True.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The augmenter.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">augmenty</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">spacy.lang.en</span><span class="w"> </span><span class="kn">import</span> <span class="n">English</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nlp</span> <span class="o">=</span> <span class="n">English</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">aug</span> <span class="o">=</span> <span class="n">create_random_synonym_insertion_augmenter</span><span class="p">(</span><span class="n">level</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"I saw a cat"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">augmenty</span><span class="o">.</span><span class="n">texts</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">augmenter</span><span class="p">,</span> <span class="n">nlp</span><span class="p">))</span>
+<span class="go">["I kitten saw a cat"]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="augmenty.token.insert.create_token_insert_augmenter_v1">
+<span class="sig-prename descclassname"><span class="pre">augmenty.token.insert.</span></span><span class="sig-name descname"><span class="pre">create_token_insert_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">insert</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Token</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">respect_ents</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/token/insert.html#create_token_insert_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.token.insert.create_token_insert_augmenter_v1" title="Link to this definition">¶</a></dt>
+<dd><p>Creates an augmenter that randomly inserts a token generated based on an
+insert function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>level</strong> – The probability to insert a token.</p></li>
+<li><p><strong>insert</strong> – An insert function. The function
+takes in a spacy Token and return a dictionary representing the new token
+to replace. The dictionary can contain the keys: “ORTH”, “SPACY” (defaults
+to “True”), “entities” (default to “O”), “POS” (defaults to “X”), “TAG”
+(defaults to “X”), “MORPH” (defaults to “X”), “LEMMA” (defaults to the ORTH
+token). You can also specify “HEAD” and “DEP” if they are not specified
+they will get removed. If the function returns no word is inserted.</p></li>
+<li><p><strong>respect_ents</strong> – Should the augmentation respect entities? If True it will not insert a token inside an entity.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The augmenter.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">insert_fun</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([{</span><span class="s2">"ORTH"</span><span class="p">:</span> <span class="s2">"words"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"ORTH"</span><span class="p">:</span> <span class="s2">"to"</span><span class="p">},</span>
+<span class="gp">&gt;&gt;&gt; </span>                                      <span class="p">{</span><span class="s2">"ORTH"</span><span class="p">:</span> <span class="s2">"insert"</span><span class="p">}])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">aug</span> <span class="o">=</span> <span class="n">augmenty</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"token_insert_v1"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">insert</span><span class="o">=</span><span class="n">insert_fun</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">augmenty</span><span class="o">.</span><span class="n">texts</span><span class="p">([</span><span class="s2">"This is a cat"</span><span class="p">],</span> <span class="n">aug</span><span class="p">))</span>
+<span class="go">["This insert is a cat"]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="augmenty.token.insert.create_token_insert_random_augmenter_v1">
+<span class="sig-prename descclassname"><span class="pre">augmenty.token.insert.</span></span><span class="sig-name descname"><span class="pre">create_token_insert_random_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">insert</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">respect_ents</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/token/insert.html#create_token_insert_random_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.token.insert.create_token_insert_random_augmenter_v1" title="Link to this definition">¶</a></dt>
+<dd><p>Creates an augmenter that randomly inserts tokens, either from a list
+or sampled from the vocabulary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>level</strong> – The probability to insert a token.</p></li>
+<li><p><strong>insert</strong> – A list of string or a list
+of dictionaries representing a token. If None it will sample from the
+vocabulary of the nlp pipeline.</p></li>
+<li><p><strong>respect_ents</strong> – Should the augmentation respect entities? If True it will not insert a token inside an entity.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The augmenter.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">augmenty</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">spacy.lang.en</span><span class="w"> </span><span class="kn">import</span> <span class="n">English</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nlp</span> <span class="o">=</span> <span class="n">English</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">aug</span> <span class="o">=</span> <span class="n">create_token_insert_random_augmenter</span><span class="p">(</span><span class="n">level</span> <span class="o">=</span> <span class="mf">0.30</span><span class="p">,</span>
+<span class="gp">&gt;&gt;&gt; </span>                                   <span class="n">insert</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"words"</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">,</span> <span class="s2">"insert"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"one two three"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">augmenty</span><span class="o">.</span><span class="n">texts</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">aug</span><span class="p">,</span> <span class="n">nlp</span><span class="p">))</span>
+<span class="go">["one words two three"]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># You even to very detailed token replace:</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">insert</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"ORTH"</span><span class="p">:</span> <span class="s2">"replacements"</span><span class="p">,</span> <span class="s2">"LEMMA"</span><span class="p">:</span> <span class="s2">"replacement"</span><span class="p">,</span> <span class="s2">"POS"</span><span class="p">:</span> <span class="s2">"NOUN"</span><span class="p">,</span>
+<span class="gp">&gt;&gt;&gt; </span>           <span class="s2">"TAG"</span><span class="p">:</span> <span class="s2">"NOUN"</span><span class="p">,</span> <span class="s2">"entities"</span><span class="p">:</span> <span class="s2">"O"</span><span class="p">,</span> <span class="s2">"MORPH"</span><span class="p">:</span> <span class="s2">"Number=Plur"</span><span class="p">}]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">create_token_insert_random_augmenter</span><span class="p">(</span><span class="n">level</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">insert</span> <span class="o">=</span> <span class="n">insert</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
 <section id="module-augmenty.token.replace">
 <span id="augmenty-token-replace"></span><h2>augmenty.token.replace<a class="headerlink" href="#module-augmenty.token.replace" title="Link to this heading">¶</a></h2>
 <dl class="py function">
 <dt class="sig sig-object py" id="augmenty.token.replace.create_token__dict_replace_augmenter_v1">
 <span class="sig-prename descclassname"><span class="pre">augmenty.token.replace.</span></span><span class="sig-name descname"><span class="pre">create_token__dict_replace_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">level:</span> <span class="pre">float,</span> <span class="pre">replace:</span> <span class="pre">dict[str,</span> <span class="pre">list[str]]</span> <span class="pre">|</span> <span class="pre">dict[str,</span> <span class="pre">dict[str,</span> <span class="pre">list[str]]],</span> <span class="pre">ignore_casing:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">True,</span> <span class="pre">getter:</span> <span class="pre">~collections.abc.Callable[[~spacy.tokens.token.Token],</span> <span class="pre">str]</span> <span class="pre">=</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">keep_titlecase:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">True</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/token/replace.html#create_token__dict_replace_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.token.replace.create_token__dict_replace_augmenter_v1" title="Link to this definition">¶</a></dt>
-<dd><p>Creates an augmenter swaps a token with its synonym based on a
+<dd><p>Creates an augmenter that swaps a token with its synonym based on a
 dictionary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -398,7 +535,8 @@ dictionary.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="augmenty.token.replace.create_word_embedding_augmenter_v1">
 <span class="sig-prename descclassname"><span class="pre">augmenty.token.replace.</span></span><span class="sig-name descname"><span class="pre">create_word_embedding_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nlp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Language</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_titlecase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignore_casing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/token/replace.html#create_word_embedding_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.token.replace.create_word_embedding_augmenter_v1" title="Link to this definition">¶</a></dt>
-<dd><p>Creates an augmenter which replaces a token based on a replace function.</p>
+<dd><p>Creates an augmenter which replaces a token with one of its nearest
+neighbours in a word embedding.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -423,8 +561,7 @@ dictionary.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="augmenty.token.replace.create_wordnet_synonym_augmenter_v1">
 <span class="sig-prename descclassname"><span class="pre">augmenty.token.replace.</span></span><span class="sig-name descname"><span class="pre">create_wordnet_synonym_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lang</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">respect_pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">getter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_titlecase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/token/replace.html#create_wordnet_synonym_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.token.replace.create_wordnet_synonym_augmenter_v1" title="Link to this definition">¶</a></dt>
-<dd><p>Creates an augmenter swaps a token with its synonym based on a
-dictionary.</p>
+<dd><p>Creates an augmenter that swaps a token with a WordNet synonym.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -474,7 +611,7 @@ tokenization.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="augmenty.token.spacing.create_spacing_insertion_augmenter_v1">
 <span class="sig-prename descclassname"><span class="pre">augmenty.token.spacing.</span></span><span class="sig-name descname"><span class="pre">create_spacing_insertion_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_insertions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/token/spacing.html#create_spacing_insertion_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.token.spacing.create_spacing_insertion_augmenter_v1" title="Link to this definition">¶</a></dt>
-<dd><p>Creates and augmneter that randomly adds a space after a chara cter.
+<dd><p>Creates an augmenter that randomly adds a space after a character.
 Tokens are kept the same.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -587,6 +724,13 @@ as this becomes arbitrary.</p></li>
 <li><a class="reference internal" href="#augmenty.token.casing.create_starting_case_augmenter_v1"><code class="docutils literal notranslate"><span class="pre">create_starting_case_augmenter_v1()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#module-augmenty.token.insert">augmenty.token.insert</a><ul>
+<li><a class="reference internal" href="#augmenty.token.insert.create_duplicate_token_augmenter_v1"><code class="docutils literal notranslate"><span class="pre">create_duplicate_token_augmenter_v1()</span></code></a></li>
+<li><a class="reference internal" href="#augmenty.token.insert.create_random_synonym_insertion_augmenter_v1"><code class="docutils literal notranslate"><span class="pre">create_random_synonym_insertion_augmenter_v1()</span></code></a></li>
+<li><a class="reference internal" href="#augmenty.token.insert.create_token_insert_augmenter_v1"><code class="docutils literal notranslate"><span class="pre">create_token_insert_augmenter_v1()</span></code></a></li>
+<li><a class="reference internal" href="#augmenty.token.insert.create_token_insert_random_augmenter_v1"><code class="docutils literal notranslate"><span class="pre">create_token_insert_random_augmenter_v1()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#module-augmenty.token.replace">augmenty.token.replace</a><ul>
 <li><a class="reference internal" href="#augmenty.token.replace.create_token__dict_replace_augmenter_v1"><code class="docutils literal notranslate"><span class="pre">create_token__dict_replace_augmenter_v1()</span></code></a></li>
 <li><a class="reference internal" href="#augmenty.token.replace.create_token_replace_augmenter_v1"><code class="docutils literal notranslate"><span class="pre">create_token_replace_augmenter_v1()</span></code></a></li>
@@ -614,7 +758,7 @@ as this becomes arbitrary.</p></li>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=42848b40"></script>
+</div><script src="_static/documentation_options.js?v=b961107d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

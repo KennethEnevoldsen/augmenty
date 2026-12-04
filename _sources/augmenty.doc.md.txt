@@ -21,5 +21,5 @@ into smaller parts.
    :members:
    :undoc-members:
    :show-inheritance:
-   :exclude-members: paragraph_subset_augmenter_v1
+   :exclude-members: paragraph_subset_augmenter_v1, sentence_chunk_augmenter_v1
 ```

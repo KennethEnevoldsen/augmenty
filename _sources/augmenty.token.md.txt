@@ -10,6 +10,16 @@
    :exclude-members: starting_case_augmenter_v1, conditional_casing_augmenter_v1, uncapitalize
 ```
 
+## augmenty.token.insert
+
+```{eval-rst}
+.. automodule:: augmenty.token.insert
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :exclude-members: token_insert_augmenter_v1
+```
+
 ## augmenty.token.replace
 
 ```{eval-rst}

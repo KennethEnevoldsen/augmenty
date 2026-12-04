@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/icon_dark.png" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>augmenty.doc.subset - augmenty 1.4.5.dev22 documentation</title>
+        <title>augmenty.doc.subset - augmenty 2.0.1.dev7 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">augmenty 1.4.5.dev22 documentation</div></a>
+      <a href="../../../index.html"><div class="brand">augmenty 2.0.1.dev7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -266,13 +266,44 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">spacy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">spacy.language</span><span class="w"> </span><span class="kn">import</span> <span class="n">Language</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spacy.tokens</span><span class="w"> </span><span class="kn">import</span> <span class="n">Doc</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">spacy.training</span><span class="w"> </span><span class="kn">import</span> <span class="n">Example</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">augmenty.augment_utilities</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_text_from_orth</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">augmenty.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">Augmenter</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_expand_to_whole_spans</span><span class="p">(</span>
+    <span class="n">doc</span><span class="p">:</span> <span class="n">Doc</span><span class="p">,</span>
+    <span class="n">start</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">end</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">respect_sentences</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Expand [start, end) so that no entity, span group span or (if</span>
+<span class="sd">    respect_sentences) sentence is cut by its boundaries."""</span>
+    <span class="n">spans</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">ents</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="n">span</span> <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">spans</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">span</span> <span class="ow">in</span> <span class="n">group</span><span class="p">]</span>
+    <span class="n">changed</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">while</span> <span class="n">changed</span> <span class="ow">and</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="n">end</span><span class="p">:</span>
+        <span class="n">changed</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="n">respect_sentences</span><span class="p">:</span>
+            <span class="n">sent_start</span><span class="p">,</span> <span class="n">sent_end</span> <span class="o">=</span> <span class="n">doc</span><span class="p">[</span><span class="n">start</span><span class="p">]</span><span class="o">.</span><span class="n">sent</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">doc</span><span class="p">[</span><span class="n">end</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">sent</span><span class="o">.</span><span class="n">end</span>
+            <span class="n">changed</span> <span class="o">=</span> <span class="p">(</span><span class="n">sent_start</span><span class="p">,</span> <span class="n">sent_end</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span>
+            <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">sent_start</span><span class="p">,</span> <span class="n">sent_end</span>
+        <span class="k">for</span> <span class="n">span</span> <span class="ow">in</span> <span class="n">spans</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">span</span><span class="o">.</span><span class="n">start</span> <span class="o">&lt;</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="n">span</span><span class="o">.</span><span class="n">end</span><span class="p">:</span>
+                <span class="n">start</span><span class="p">,</span> <span class="n">changed</span> <span class="o">=</span> <span class="n">span</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="n">span</span><span class="o">.</span><span class="n">start</span> <span class="o">&lt;</span> <span class="n">end</span> <span class="o">&lt;</span> <span class="n">span</span><span class="o">.</span><span class="n">end</span><span class="p">:</span>
+                <span class="n">end</span><span class="p">,</span> <span class="n">changed</span> <span class="o">=</span> <span class="n">span</span><span class="o">.</span><span class="n">end</span><span class="p">,</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cuts_a_sentence</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">Doc</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether [start, end) starts or ends inside a sentence."""</span>
+    <span class="n">starts_inside</span> <span class="o">=</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">doc</span><span class="p">[</span><span class="n">start</span><span class="p">]</span><span class="o">.</span><span class="n">is_sent_start</span>
+    <span class="n">ends_inside</span> <span class="o">=</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">end</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">doc</span><span class="p">[</span><span class="n">end</span><span class="p">]</span><span class="o">.</span><span class="n">is_sent_start</span>
+    <span class="k">return</span> <span class="n">starts_inside</span> <span class="ow">or</span> <span class="n">ends_inside</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">paragraph_subset_augmenter_v1</span><span class="p">(</span>
@@ -283,16 +314,15 @@
     <span class="n">max_paragraph</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">respect_sentences</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Example</span><span class="p">]:</span>
-    <span class="n">example_dict</span> <span class="o">=</span> <span class="n">example</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
-    <span class="n">token_anno</span> <span class="o">=</span> <span class="n">example_dict</span><span class="p">[</span><span class="s2">"token_annotation"</span><span class="p">]</span>
-    <span class="n">doc_anno</span> <span class="o">=</span> <span class="n">example_dict</span><span class="p">[</span><span class="s2">"doc_annotation"</span><span class="p">]</span>
-
-    <span class="n">doc_len</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">example</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+    <span class="n">reference</span> <span class="o">=</span> <span class="n">example</span><span class="o">.</span><span class="n">reference</span>
     <span class="k">if</span> <span class="n">respect_sentences</span><span class="p">:</span>
-        <span class="n">sents</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">example</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">sents</span><span class="p">)</span>
-        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">sents</span><span class="p">)</span>
+        <span class="n">units</span> <span class="o">=</span> <span class="p">[(</span><span class="n">sent</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">sent</span><span class="o">.</span><span class="n">end</span><span class="p">)</span> <span class="k">for</span> <span class="n">sent</span> <span class="ow">in</span> <span class="n">reference</span><span class="o">.</span><span class="n">sents</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">n</span> <span class="o">=</span> <span class="n">doc_len</span>
+        <span class="n">units</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">reference</span><span class="p">))]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">units</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">example</span>
+        <span class="k">return</span>
 
     <span class="n">min_n</span> <span class="o">=</span> <span class="p">(</span>
         <span class="nb">int</span><span class="p">(</span><span class="n">min_paragraph</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">min_paragraph</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="k">else</span> <span class="n">min_paragraph</span>
@@ -300,48 +330,64 @@
     <span class="n">max_n</span> <span class="o">=</span> <span class="p">(</span>
         <span class="nb">int</span><span class="p">(</span><span class="n">max_paragraph</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_paragraph</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="k">else</span> <span class="n">max_paragraph</span>
     <span class="p">)</span>
+    <span class="n">min_n</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">min_n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">max_n</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">max_n</span><span class="p">,</span> <span class="n">min_n</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span>
     <span class="n">n_to_keep</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="n">min_n</span><span class="p">,</span> <span class="n">max_n</span><span class="p">)</span>
     <span class="n">start_n</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">n_to_keep</span><span class="p">)</span>
-    <span class="n">end_n</span> <span class="o">=</span> <span class="n">start_n</span> <span class="o">+</span> <span class="n">n_to_keep</span>
-
-    <span class="k">if</span> <span class="n">respect_sentences</span><span class="p">:</span>
-        <span class="n">sents</span> <span class="o">=</span> <span class="n">sents</span><span class="p">[</span><span class="n">start_n</span><span class="p">:</span><span class="n">end_n</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">sents</span><span class="p">:</span>
-            <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">sents</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">sents</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">end</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">n_to_keep</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">start_n</span><span class="p">,</span> <span class="n">end_n</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">units</span><span class="p">[</span><span class="n">start_n</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="n">units</span><span class="p">[</span><span class="n">start_n</span> <span class="o">+</span> <span class="n">n_to_keep</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">_expand_to_whole_spans</span><span class="p">(</span><span class="n">reference</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">respect_sentences</span><span class="p">)</span>
 
-    <span class="c1"># Respect entity spans</span>
-    <span class="n">start_is_in_entity</span> <span class="o">=</span> <span class="n">start</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">example</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">start</span><span class="p">]</span><span class="o">.</span><span class="n">ent_iob_</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"O"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">""</span><span class="p">}</span>
-    <span class="n">end_is_in_entity</span> <span class="o">=</span> <span class="n">end</span> <span class="o">&lt;</span> <span class="n">doc_len</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">example</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">end</span><span class="p">]</span><span class="o">.</span><span class="n">ent_iob_</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span>
-        <span class="s2">"O"</span><span class="p">,</span>
-        <span class="s2">"B"</span><span class="p">,</span>
-        <span class="s2">""</span><span class="p">,</span>
-    <span class="p">}</span>
-    <span class="k">while</span> <span class="n">start_is_in_entity</span><span class="p">:</span>
-        <span class="n">start</span> <span class="o">-=</span> <span class="mi">1</span>
-        <span class="n">start_is_in_entity</span> <span class="o">=</span> <span class="n">start</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">example</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">start</span><span class="p">]</span><span class="o">.</span><span class="n">ent_iob_</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span>
-            <span class="s2">"O"</span><span class="p">,</span>
-            <span class="s2">"B"</span><span class="p">,</span>
-            <span class="s2">""</span><span class="p">,</span>
-        <span class="p">}</span>
-    <span class="k">while</span> <span class="n">end_is_in_entity</span><span class="p">:</span>
-        <span class="n">end</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="n">end_is_in_entity</span> <span class="o">=</span> <span class="n">end</span> <span class="o">&lt;</span> <span class="n">doc_len</span> <span class="o">-</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">example</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">end</span><span class="p">]</span><span class="o">.</span><span class="n">ent_iob_</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span>
-            <span class="s2">"O"</span><span class="p">,</span>
-            <span class="s2">"B"</span><span class="p">,</span>
-            <span class="s2">""</span><span class="p">,</span>
-        <span class="p">}</span>
+    <span class="n">example_dict</span> <span class="o">=</span> <span class="n">example</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+    <span class="n">token_anno</span> <span class="o">=</span> <span class="n">example_dict</span><span class="p">[</span><span class="s2">"token_annotation"</span><span class="p">]</span>
+    <span class="n">doc_anno</span> <span class="o">=</span> <span class="n">example_dict</span><span class="p">[</span><span class="s2">"doc_annotation"</span><span class="p">]</span>
 
     <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">token_anno</span><span class="p">:</span>
         <span class="n">token_anno</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">token_anno</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
     <span class="n">doc_anno</span><span class="p">[</span><span class="s2">"entities"</span><span class="p">]</span> <span class="o">=</span> <span class="n">doc_anno</span><span class="p">[</span><span class="s2">"entities"</span><span class="p">][</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">example</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">has_annotation</span><span class="p">(</span><span class="s2">"HEAD"</span><span class="p">):</span>
-        <span class="n">token_anno</span><span class="p">[</span><span class="s2">"HEAD"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">token_anno</span><span class="p">[</span><span class="s2">"HEAD"</span><span class="p">])</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">reference</span><span class="o">.</span><span class="n">has_annotation</span><span class="p">(</span><span class="s2">"DEP"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_cuts_a_sentence</span><span class="p">(</span>
+        <span class="n">reference</span><span class="p">,</span>
+        <span class="n">start</span><span class="p">,</span>
+        <span class="n">end</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="n">token_anno</span><span class="p">[</span><span class="s2">"HEAD"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">head</span> <span class="o">-</span> <span class="n">start</span> <span class="k">for</span> <span class="n">head</span> <span class="ow">in</span> <span class="n">token_anno</span><span class="p">[</span><span class="s2">"HEAD"</span><span class="p">]]</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">token_anno</span><span class="p">[</span><span class="s2">"HEAD"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">token_anno</span><span class="p">[</span><span class="s2">"HEAD"</span><span class="p">])))</span>
+        <span class="c1"># The parse is removed if a sentence is cut, as a parse can't be partly</span>
+        <span class="c1"># removed without also changing the sentence boundaries, which spaCy</span>
+        <span class="c1"># derives from the heads. The sentence boundaries are kept explicitly.</span>
+        <span class="k">del</span> <span class="n">token_anno</span><span class="p">[</span><span class="s2">"HEAD"</span><span class="p">],</span> <span class="n">token_anno</span><span class="p">[</span><span class="s2">"DEP"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">reference</span><span class="o">.</span><span class="n">has_annotation</span><span class="p">(</span><span class="s2">"SENT_START"</span><span class="p">):</span>
+            <span class="n">token_anno</span><span class="p">[</span><span class="s2">"SENT_START"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="mi">1</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">start</span> <span class="ow">or</span> <span class="n">reference</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">is_sent_start</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span>
+            <span class="p">]</span>
+
+    <span class="c1"># span groups and entity links are given as character offsets</span>
+    <span class="k">if</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="n">end</span><span class="p">:</span>
+        <span class="n">char_start</span> <span class="o">=</span> <span class="n">reference</span><span class="p">[</span><span class="n">start</span><span class="p">]</span><span class="o">.</span><span class="n">idx</span>
+        <span class="n">char_end</span> <span class="o">=</span> <span class="n">reference</span><span class="p">[</span><span class="n">end</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">idx</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">reference</span><span class="p">[</span><span class="n">end</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">char_start</span> <span class="o">=</span> <span class="n">char_end</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_in_subset</span><span class="p">(</span><span class="n">span_start</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">span_end</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">char_start</span> <span class="o">&lt;=</span> <span class="n">span_start</span> <span class="ow">and</span> <span class="n">span_end</span> <span class="o">&lt;=</span> <span class="n">char_end</span>
+
+    <span class="n">doc_anno</span><span class="p">[</span><span class="s2">"spans"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">key</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">char_start</span><span class="p">,</span> <span class="n">e</span> <span class="o">-</span> <span class="n">char_start</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span> <span class="ow">in</span> <span class="n">spans</span>
+            <span class="k">if</span> <span class="n">_in_subset</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">spans</span> <span class="ow">in</span> <span class="n">doc_anno</span><span class="p">[</span><span class="s2">"spans"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">}</span>
+    <span class="n">doc_anno</span><span class="p">[</span><span class="s2">"links"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">char_start</span><span class="p">,</span> <span class="n">e</span> <span class="o">-</span> <span class="n">char_start</span><span class="p">):</span> <span class="n">kb</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">),</span> <span class="n">kb</span> <span class="ow">in</span> <span class="n">doc_anno</span><span class="p">[</span><span class="s2">"links"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">_in_subset</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+    <span class="p">}</span>
 
     <span class="n">text</span> <span class="o">=</span> <span class="n">make_text_from_orth</span><span class="p">(</span><span class="n">example_dict</span><span class="p">)</span>
     <span class="n">doc</span> <span class="o">=</span> <span class="n">nlp</span><span class="o">.</span><span class="n">make_doc</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
@@ -356,16 +402,32 @@
     <span class="n">max_paragraph</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">=</span> <span class="mf">1.00</span><span class="p">,</span>
     <span class="n">respect_sentences</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Augmenter</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Create an augmenter that extracts a subset of a document.</span>
+<span class="w">    </span><span class="sd">"""Create an augmenter that extracts a random contiguous part of a</span>
+<span class="sd">    document.</span>
+
+<span class="sd">    The size of the part is drawn uniformly between min_paragraph and</span>
+<span class="sd">    max_paragraph, and its start uniformly among the possible starts. Note that</span>
+<span class="sd">    this keeps sentences in the middle of a document more often than those at</span>
+<span class="sd">    its edges (e.g. for a three-sentence document with the default settings,</span>
+<span class="sd">    the middle sentence is kept ~78% of the time and the others ~61%). To only</span>
+<span class="sd">    augment some of the documents, which also reduces this bias, wrap the</span>
+<span class="sd">    augmenter in `augmenty.set_doc_level`.</span>
+
+<span class="sd">    Entities and span group spans are never cut: the part is expanded to</span>
+<span class="sd">    include them, so it can be slightly larger than max_paragraph. If</span>
+<span class="sd">    respect_sentences is False and a sentence is cut, the dependency parse is</span>
+<span class="sd">    removed from the part (its sentence boundaries are kept), as spaCy can't</span>
+<span class="sd">    represent a partial parse without changing the sentence boundaries.</span>
+<span class="sd">    Document labels (cats) are copied to the part unchanged.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        min_paragraph: An float indicating the min percentage of the</span>
-<span class="sd">            document to include or a float indicating the minimum number of paragraps</span>
-<span class="sd">            to include (tokens in respect sentences is False). E.g. 1, indicates at least one sentence.</span>
-<span class="sd">        max_paragraph: An float indicating the max percentage of the</span>
-<span class="sd">            document to include or a float indicating the maximum number of paragraps</span>
-<span class="sd">            to include (tokens in respect sentences is False). E.g. 1.00 indicates 100%.</span>
-<span class="sd">        respect_sentences: should the augmenter respect sentence bounderies?</span>
+<span class="sd">        min_paragraph: The minimum size of the part, either as a number of</span>
+<span class="sd">            sentences (tokens if respect_sentences is False) if an int, or as a</span>
+<span class="sd">            fraction of the document if a float. Defaults to 1.</span>
+<span class="sd">        max_paragraph: The maximum size of the part, as for min_paragraph.</span>
+<span class="sd">            Defaults to 1.0, i.e. the whole document.</span>
+<span class="sd">        respect_sentences: Should the part consist of whole sentences? Requires</span>
+<span class="sd">            the documents to have sentence boundaries. Defaults to True.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The augmenter.</span>
@@ -375,13 +437,10 @@
 <span class="sd">        &gt;&gt;&gt; import spacy</span>
 <span class="sd">        &gt;&gt;&gt; nlp = spacy.blank("en")</span>
 <span class="sd">        &gt;&gt;&gt; nlp.add_pipe("sentencizer")</span>
-<span class="sd">        &gt;&gt;&gt; augmenter = augmenty.load("sent_subset_v1", level=0.7)</span>
-<span class="sd">        &gt;&gt;&gt; text = "Augmenty is a wonderful tool for augmentation. " +</span>
-<span class="sd">        &gt;&gt;&gt;   "It have tons of different augmenters. " +</span>
-<span class="sd">        &gt;&gt;&gt;   " Augmenty is developed using spaCy."</span>
+<span class="sd">        &gt;&gt;&gt; augmenter = augmenty.load("paragraph_subset_augmenter_v1", max_paragraph=2)</span>
+<span class="sd">        &gt;&gt;&gt; text = "Augmenty is a tool. It has many augmenters. It uses spaCy."</span>
 <span class="sd">        &gt;&gt;&gt; list(augmenty.texts([text], augmenter, nlp))</span>
-<span class="sd">        ["Augmenty is a wonderful tool for augmentation. Augmenty is developed using</span>
-<span class="sd">        spaCy."]</span>
+<span class="sd">        ["Augmenty is a tool. It has many augmenters. "]</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">partial</span><span class="p">(</span>
         <span class="n">paragraph_subset_augmenter_v1</span><span class="p">,</span>
@@ -389,6 +448,59 @@
         <span class="n">min_paragraph</span><span class="o">=</span><span class="n">min_paragraph</span><span class="p">,</span>
         <span class="n">max_paragraph</span><span class="o">=</span><span class="n">max_paragraph</span><span class="p">,</span>
     <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sentence_chunk_augmenter_v1</span><span class="p">(</span>
+    <span class="n">nlp</span><span class="p">:</span> <span class="n">Language</span><span class="p">,</span>
+    <span class="n">example</span><span class="p">:</span> <span class="n">Example</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">n_sents</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Example</span><span class="p">]:</span>
+    <span class="n">reference</span> <span class="o">=</span> <span class="n">example</span><span class="o">.</span><span class="n">reference</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">reference</span><span class="o">.</span><span class="n">has_annotation</span><span class="p">(</span><span class="s2">"SENT_START"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">reference</span><span class="o">.</span><span class="n">has_annotation</span><span class="p">(</span><span class="s2">"DEP"</span><span class="p">)):</span>
+        <span class="k">yield</span> <span class="n">example</span>
+        <span class="k">return</span>
+    <span class="n">sents</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">reference</span><span class="o">.</span><span class="n">sents</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sents</span><span class="p">),</span> <span class="n">n_sents</span><span class="p">):</span>
+        <span class="n">chunk</span> <span class="o">=</span> <span class="n">sents</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="n">n_sents</span><span class="p">]</span>
+        <span class="n">chunk_reference</span> <span class="o">=</span> <span class="n">reference</span><span class="p">[</span><span class="n">chunk</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">start</span> <span class="p">:</span> <span class="n">chunk</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">end</span><span class="p">]</span><span class="o">.</span><span class="n">as_doc</span><span class="p">()</span>
+        <span class="k">yield</span> <span class="n">Example</span><span class="p">(</span><span class="n">nlp</span><span class="o">.</span><span class="n">make_doc</span><span class="p">(</span><span class="n">chunk_reference</span><span class="o">.</span><span class="n">text</span><span class="p">),</span> <span class="n">chunk_reference</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="create_sentence_chunk_augmenter_v1">
+<a class="viewcode-back" href="../../../augmenty.doc.html#augmenty.doc.subset.create_sentence_chunk_augmenter_v1">[docs]</a>
+<span class="nd">@spacy</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">augmenters</span><span class="p">(</span><span class="s2">"sentence_chunk_augmenter_v1"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_sentence_chunk_augmenter_v1</span><span class="p">(</span><span class="n">n_sents</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Augmenter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Create an augmenter that splits a document into chunks of n consecutive</span>
+<span class="sd">    sentences.</span>
+
+<span class="sd">    Unlike the paragraph subset augmenter, which extracts a single random part of a</span>
+<span class="sd">    document, this augmenter returns every chunk of the document, in order, so it</span>
+<span class="sd">    can be used to evaluate a pipeline on inputs of a given length. The sentence</span>
+<span class="sd">    boundaries are taken from the reference document. Documents without sentence</span>
+<span class="sd">    boundaries are returned unchanged, and the last chunk of a document can have</span>
+<span class="sd">    fewer than n_sents sentences.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        n_sents: The number of sentences in each chunk. Defaults to 1.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The augmenter.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; import augmenty</span>
+<span class="sd">        &gt;&gt;&gt; import spacy</span>
+<span class="sd">        &gt;&gt;&gt; nlp = spacy.blank("en")</span>
+<span class="sd">        &gt;&gt;&gt; nlp.add_pipe("sentencizer")</span>
+<span class="sd">        &gt;&gt;&gt; augmenter = augmenty.load("sentence_chunk_augmenter_v1", n_sents=2)</span>
+<span class="sd">        &gt;&gt;&gt; text = "Augmenty is a tool. It has many augmenters. It uses spaCy."</span>
+<span class="sd">        &gt;&gt;&gt; list(augmenty.texts([text], augmenter, nlp))</span>
+<span class="sd">        ["Augmenty is a tool. It has many augmenters. ", "It uses spaCy."]</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">n_sents</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"n_sents must be at least 1, got </span><span class="si">{</span><span class="n">n_sents</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">partial</span><span class="p">(</span><span class="n">sentence_chunk_augmenter_v1</span><span class="p">,</span> <span class="n">n_sents</span><span class="o">=</span><span class="n">n_sents</span><span class="p">)</span></div>
 
 </pre></div>
         </article>
@@ -429,7 +541,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=42848b40"></script>
+</div><script src="../../../_static/documentation_options.js?v=b961107d"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

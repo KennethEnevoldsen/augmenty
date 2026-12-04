@@ -14,7 +14,7 @@
         <link rel="prefetch" href="_static/icon_dark.png" as="image">
 
     <link rel="shortcut icon" href="_static/favicon.ico"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Document-based - augmenty 1.4.5.dev22 documentation</title>
+        <title>Document-based - augmenty 2.0.1.dev7 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -178,7 +178,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">augmenty 1.4.5.dev22 documentation</div></a>
+      <a href="index.html"><div class="brand">augmenty 2.0.1.dev7 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -288,7 +288,7 @@ into smaller parts.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="augmenty.doc.casing.create_spongebob_augmenter_v1">
 <span class="sig-prename descclassname"><span class="pre">augmenty.doc.casing.</span></span><span class="sig-name descname"><span class="pre">create_spongebob_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/doc/casing.html#create_spongebob_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.doc.casing.create_spongebob_augmenter_v1" title="Link to this definition">¶</a></dt>
-<dd><p>Create an augmneter that converts documents to SpOnGeBoB casing.</p>
+<dd><p>Create an augmenter that converts documents to SpOnGeBoB casing.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>level</strong> – The percentage of examples that will be augmented.</p>
@@ -339,17 +339,31 @@ into smaller parts.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="augmenty.doc.subset.create_paragraph_subset_augmenter_v1">
 <span class="sig-prename descclassname"><span class="pre">augmenty.doc.subset.</span></span><span class="sig-name descname"><span class="pre">create_paragraph_subset_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_paragraph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_paragraph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">respect_sentences</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/doc/subset.html#create_paragraph_subset_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.doc.subset.create_paragraph_subset_augmenter_v1" title="Link to this definition">¶</a></dt>
-<dd><p>Create an augmenter that extracts a subset of a document.</p>
+<dd><p>Create an augmenter that extracts a random contiguous part of a
+document.</p>
+<p>The size of the part is drawn uniformly between min_paragraph and
+max_paragraph, and its start uniformly among the possible starts. Note that
+this keeps sentences in the middle of a document more often than those at
+its edges (e.g. for a three-sentence document with the default settings,
+the middle sentence is kept ~78% of the time and the others ~61%). To only
+augment some of the documents, which also reduces this bias, wrap the
+augmenter in <cite>augmenty.set_doc_level</cite>.</p>
+<p>Entities and span group spans are never cut: the part is expanded to
+include them, so it can be slightly larger than max_paragraph. If
+respect_sentences is False and a sentence is cut, the dependency parse is
+removed from the part (its sentence boundaries are kept), as spaCy can’t
+represent a partial parse without changing the sentence boundaries.
+Document labels (cats) are copied to the part unchanged.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>min_paragraph</strong> – An float indicating the min percentage of the
-document to include or a float indicating the minimum number of paragraps
-to include (tokens in respect sentences is False). E.g. 1, indicates at least one sentence.</p></li>
-<li><p><strong>max_paragraph</strong> – An float indicating the max percentage of the
-document to include or a float indicating the maximum number of paragraps
-to include (tokens in respect sentences is False). E.g. 1.00 indicates 100%.</p></li>
-<li><p><strong>respect_sentences</strong> – should the augmenter respect sentence bounderies?</p></li>
+<li><p><strong>min_paragraph</strong> – The minimum size of the part, either as a number of
+sentences (tokens if respect_sentences is False) if an int, or as a
+fraction of the document if a float. Defaults to 1.</p></li>
+<li><p><strong>max_paragraph</strong> – The maximum size of the part, as for min_paragraph.
+Defaults to 1.0, i.e. the whole document.</p></li>
+<li><p><strong>respect_sentences</strong> – Should the part consist of whole sentences? Requires
+the documents to have sentence boundaries. Defaults to True.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -361,13 +375,42 @@ to include (tokens in respect sentences is False). E.g. 1.00 indicates 100%.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacy</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">nlp</span> <span class="o">=</span> <span class="n">spacy</span><span class="o">.</span><span class="n">blank</span><span class="p">(</span><span class="s2">"en"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">nlp</span><span class="o">.</span><span class="n">add_pipe</span><span class="p">(</span><span class="s2">"sentencizer"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">augmenter</span> <span class="o">=</span> <span class="n">augmenty</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"sent_subset_v1"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">text</span> <span class="o">=</span> <span class="s2">"Augmenty is a wonderful tool for augmentation. "</span> <span class="o">+</span>
-<span class="gp">&gt;&gt;&gt; </span>  <span class="s2">"It have tons of different augmenters. "</span> <span class="o">+</span>
-<span class="gp">&gt;&gt;&gt; </span>  <span class="s2">" Augmenty is developed using spaCy."</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">augmenter</span> <span class="o">=</span> <span class="n">augmenty</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"paragraph_subset_augmenter_v1"</span><span class="p">,</span> <span class="n">max_paragraph</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">text</span> <span class="o">=</span> <span class="s2">"Augmenty is a tool. It has many augmenters. It uses spaCy."</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">augmenty</span><span class="o">.</span><span class="n">texts</span><span class="p">([</span><span class="n">text</span><span class="p">],</span> <span class="n">augmenter</span><span class="p">,</span> <span class="n">nlp</span><span class="p">))</span>
-<span class="go">["Augmenty is a wonderful tool for augmentation. Augmenty is developed using</span>
-<span class="go">spaCy."]</span>
+<span class="go">["Augmenty is a tool. It has many augmenters. "]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="augmenty.doc.subset.create_sentence_chunk_augmenter_v1">
+<span class="sig-prename descclassname"><span class="pre">augmenty.doc.subset.</span></span><span class="sig-name descname"><span class="pre">create_sentence_chunk_augmenter_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_sents</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Language</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Example</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/augmenty/doc/subset.html#create_sentence_chunk_augmenter_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#augmenty.doc.subset.create_sentence_chunk_augmenter_v1" title="Link to this definition">¶</a></dt>
+<dd><p>Create an augmenter that splits a document into chunks of n consecutive
+sentences.</p>
+<p>Unlike the paragraph subset augmenter, which extracts a single random part of a
+document, this augmenter returns every chunk of the document, in order, so it
+can be used to evaluate a pipeline on inputs of a given length. The sentence
+boundaries are taken from the reference document. Documents without sentence
+boundaries are returned unchanged, and the last chunk of a document can have
+fewer than n_sents sentences.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>n_sents</strong> – The number of sentences in each chunk. Defaults to 1.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The augmenter.</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">augmenty</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spacy</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nlp</span> <span class="o">=</span> <span class="n">spacy</span><span class="o">.</span><span class="n">blank</span><span class="p">(</span><span class="s2">"en"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">nlp</span><span class="o">.</span><span class="n">add_pipe</span><span class="p">(</span><span class="s2">"sentencizer"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">augmenter</span> <span class="o">=</span> <span class="n">augmenty</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"sentence_chunk_augmenter_v1"</span><span class="p">,</span> <span class="n">n_sents</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">text</span> <span class="o">=</span> <span class="s2">"Augmenty is a tool. It has many augmenters. It uses spaCy."</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">augmenty</span><span class="o">.</span><span class="n">texts</span><span class="p">([</span><span class="n">text</span><span class="p">],</span> <span class="n">augmenter</span><span class="p">,</span> <span class="n">nlp</span><span class="p">))</span>
+<span class="go">["Augmenty is a tool. It has many augmenters. ", "It uses spaCy."]</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -445,6 +488,7 @@ to include (tokens in respect sentences is False). E.g. 1.00 indicates 100%.</p>
 </li>
 <li><a class="reference internal" href="#module-augmenty.doc.subset">augmenty.doc.subset</a><ul>
 <li><a class="reference internal" href="#augmenty.doc.subset.create_paragraph_subset_augmenter_v1"><code class="docutils literal notranslate"><span class="pre">create_paragraph_subset_augmenter_v1()</span></code></a></li>
+<li><a class="reference internal" href="#augmenty.doc.subset.create_sentence_chunk_augmenter_v1"><code class="docutils literal notranslate"><span class="pre">create_sentence_chunk_augmenter_v1()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -458,7 +502,7 @@ to include (tokens in respect sentences is False). E.g. 1.00 indicates 100%.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=42848b40"></script>
+</div><script src="_static/documentation_options.js?v=b961107d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
